@@ -353,10 +353,10 @@ export function SpinDrawApp() {
   }, [drawCount]);
 
   const cardSizeClass = useMemo(() => {
-    if (drawCount <= 2) return "h-24 sm:h-28 text-5xl sm:text-6xl";
-    if (drawCount <= 4) return "h-20 sm:h-24 text-4xl sm:text-5xl";
-    if (drawCount <= 6) return "h-16 sm:h-20 text-3xl sm:text-4xl";
-    return "h-14 sm:h-16 text-2xl sm:text-3xl";
+    if (drawCount <= 2) return "h-20 sm:h-24 text-4xl sm:text-5xl";
+    if (drawCount <= 4) return "h-16 sm:h-20 text-3xl sm:text-4xl";
+    if (drawCount <= 6) return "h-14 sm:h-[72px] text-2xl sm:text-4xl";
+    return "h-12 sm:h-14 text-xl sm:text-2xl";
   }, [drawCount]);
 
   const wonCount = history.filter((h) => h.status === "won").length;
@@ -374,19 +374,24 @@ export function SpinDrawApp() {
       {/* Festive Snowfall + Confetti Canvas */}
       <FestiveEffects confettiTrigger={confettiTrigger} />
 
-      {/* Main Stage Content: pushed below the top logo & "The Light is Here" header */}
-      <div className="relative z-10 flex h-full w-full flex-col items-center justify-center px-4 pt-[26vh] pb-16 sm:px-8 sm:pt-[28vh]">
-        {/* Notice Banner */}
-        {notice && (
-          <div className="mb-3 rounded-full bg-black/65 px-5 py-1.5 text-center text-xs font-medium text-amber-200 shadow-lg backdrop-blur-md sm:text-sm">
-            {notice}
-          </div>
-        )}
+      {/* Main Stage Content: strict top safe-zone so logo & "The Light is Here" are never covered */}
+      <div className="relative z-10 flex h-full w-full flex-col items-center px-4 sm:px-8">
+        {/* Reserved Top Safe-Zone for Ornaments, KGC Logo & "The Light is Here" */}
+        <div className="h-[41vh] w-full shrink-0 sm:h-[43vh]" aria-hidden="true" />
 
-        {/* Number Slots Grid */}
-        <div
-          className={`grid w-full gap-4 sm:gap-6 ${gridLayoutClass}`}
-        >
+        {/* Lower Interactive Stage */}
+        <div className="flex w-full flex-1 flex-col items-center justify-center pb-14">
+          {/* Notice Banner */}
+          {notice && (
+            <div className="mb-3 rounded-full bg-black/65 px-5 py-1.5 text-center text-xs font-medium text-amber-200 shadow-lg backdrop-blur-md sm:text-sm">
+              {notice}
+            </div>
+          )}
+
+          {/* Number Slots Grid */}
+          <div
+            className={`grid w-full gap-3 sm:gap-5 ${gridLayoutClass}`}
+          >
           {slots.map((slot) => {
             const isSlotSpinning = slot.status === "spinning";
             const isSlotLocked = slot.status === "locked";
@@ -456,12 +461,12 @@ export function SpinDrawApp() {
         </div>
 
         {/* START & STOP Action Buttons (matching Image 2) */}
-        <div className="mt-8 grid w-full max-w-3xl grid-cols-2 gap-4 sm:mt-10 sm:gap-6">
+        <div className="mt-5 grid w-full max-w-3xl grid-cols-2 gap-4 sm:mt-7 sm:gap-6">
           <button
             type="button"
             onClick={handleStart}
             disabled={isSpinning || availablePool.length === 0}
-            className="flex h-14 items-center justify-center rounded-full bg-white/95 text-lg font-extrabold tracking-widest text-[#1e4620] shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition-all hover:scale-[1.02] hover:bg-white active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 sm:h-16 sm:text-xl"
+            className="flex h-13 items-center justify-center rounded-full bg-white/95 text-base font-extrabold tracking-widest text-[#1e4620] shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition-all hover:scale-[1.02] hover:bg-white active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-white/60 disabled:text-[#1e4620]/45 sm:h-15 sm:text-xl"
           >
             {hasRerollPending ? "START ULANG" : "START"}
           </button>
@@ -470,10 +475,11 @@ export function SpinDrawApp() {
             type="button"
             onClick={handleStop}
             disabled={!isSpinning}
-            className="flex h-14 items-center justify-center rounded-full bg-white/95 text-lg font-extrabold tracking-widest text-[#991b1b] shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition-all hover:scale-[1.02] hover:bg-white active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 sm:h-16 sm:text-xl"
+            className="flex h-13 items-center justify-center rounded-full bg-white/95 text-base font-extrabold tracking-widest text-[#991b1b] shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition-all hover:scale-[1.02] hover:bg-white active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-white/60 disabled:text-[#991b1b]/45 sm:h-15 sm:text-xl"
           >
             STOP
           </button>
+        </div>
         </div>
       </div>
 
